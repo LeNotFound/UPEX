@@ -1,0 +1,147 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/LeNotFound/UPEX/main/schema/upex.v1.schema.json",
+  "title": "Universal Personality Exchange Format (UPEX) v1.0",
+  "description": "A universal format for exchanging LLM character personas.",
+  "type": "object",
+  "required": [
+    "spec",
+    "version",
+    "character"
+  ],
+  "properties": {
+    "spec": {
+      "type": "string",
+      "const": "upex",
+      "description": "Must be 'upex' to identify the file format."
+    },
+    "version": {
+      "type": "string",
+      "const": "1.0",
+      "description": "The version of the UPEX specification."
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for this character (UUID recommended)."
+        },
+        "author": {
+          "type": "string",
+          "description": "Name of the creator."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "license": {
+          "type": "string",
+          "description": "License for this character definition (e.g., CC-BY-4.0)."
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "character": {
+      "type": "object",
+      "required": [
+        "name",
+        "description"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the character."
+        },
+        "description": {
+          "type": "string",
+          "description": "A short, one-line summary of the character."
+        },
+        "persona_text": {
+          "$ref": "#/definitions/MultiLineString",
+          "description": "The main persona definition/prompt. Describes who the character is."
+        },
+        "greeting": {
+          "$ref": "#/definitions/MultiLineString",
+          "description": "The first message sent by the character."
+        },
+        "system_prompt": {
+          "$ref": "#/definitions/MultiLineString",
+          "description": "Instructions for the model on HOW to behave (not WHO it is)."
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "examples": {
+          "type": "array",
+          "description": "Example dialogue lines to demonstrate speaking style.",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "required": [
+                  "user",
+                  "char"
+                ],
+                "properties": {
+                  "user": {
+                    "type": "string"
+                  },
+                  "char": {
+                    "type": "string"
+                  }
+                }
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 2,
+                "maxItems": 2,
+                "description": "Shorthand format: [User Input, Character Response]"
+              }
+            ]
+          }
+        },
+        "adapters": {
+          "type": "object",
+          "description": "Model-specific overrides or configurations.",
+          "additionalProperties": true
+        }
+      }
+    },
+    "custom": {
+      "type": "object",
+      "description": "Namespace for tool-specific extensions (e.g., SillyTavern extensions).",
+      "additionalProperties": true
+    }
+  },
+  "definitions": {
+    "MultiLineString": {
+      "oneOf": [
+        {
+          "type": "string",
+          "description": "Single line string."
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Array of strings, to be joined by newlines."
+        }
+      ]
+    }
+  }
+}

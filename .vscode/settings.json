@@ -1,0 +1,13 @@
+{
+  "files.associations": {
+    "*.ujson": "json"
+  },
+  "json.schemas": [
+    {
+      "fileMatch": [
+        "*.ujson"
+      ],
+      "url": "./schema/upex.v1.schema.json"
+    }
+  ]
+}
