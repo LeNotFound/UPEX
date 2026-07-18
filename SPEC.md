@@ -2,7 +2,7 @@
 
 **Version:** 1.0
 **Status:** Draft
-**Extension:** `.upex`
+**Extension:** `.ujson`
 **MIME Type:** `application/upex+json` (Proposed)
 
 ## 1. Introduction
